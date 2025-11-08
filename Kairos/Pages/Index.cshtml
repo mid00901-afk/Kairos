@@ -1,0 +1,187 @@
+﻿@page
+@model Kairos.Pages.IndexModel
+@{
+    ViewData["Title"] = "Inicio - Mi Empresa Web";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        /* (Estilos CSS) */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background-color: #f7f9fc;
+            color: #333;
+        }
+
+        header {
+            background-color:#4e0041;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            background-color: #4c2882;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 10px 0;
+        }
+
+            nav a {
+                color: #211224;
+                text-decoration: none;
+                font-weight: bold;
+                transition: color 0.3s;
+            }
+
+                nav a:hover {
+                    color: #ffcc00;
+                }
+
+        main {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h1, h2 {
+            color: black;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6em;
+        }
+
+        footer {
+            background-color: #4e0041;
+            color: #ccc;
+            text-align: center;
+            padding: 15px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: auto;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #6c4675;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #003f88;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>KAIROS</h1>
+        <p>Desarrollo profesional de páginas web modernas y funcionales</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#Registrate">Registrate</a>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <h2>Página Inicial</h2>
+            <p>Bienvenido a **KAIROS**, especialistas en desarrollo y renovación de sitios web.</p>
+            <p>Ofrecemos soluciones adaptadas a tus necesidades, con diseño moderno y optimizado para todos los dispositivos.</p>
+        </section>
+
+        <section id="servicios">
+            <h2>Servicios que ofrecemos</h2>
+            <ul>
+                <li>Desarrollo de páginas web desde cero</li>
+                <li>
+                    <img src="/images/servicios.jpeg" style="width:360px; vertical-align:middle; margin-right:300px;"/>
+                </li>
+                <li> Ediciones y mantenimiento de sitios existentes</li>
+                <li>
+                    <img src="/images/ser-1.png" style="width:360px; vertical-align:middle; margin-right:300px;" />
+                </li>
+                <li> Cambios de diseño y estructura visual</li>
+                <li>
+                    <img src="/images/ser-3.jpeg" style="width:360px; vertical-align:middle; margin-right:300px;" />
+                </li>
+                <li> Renovación completa de páginas web antiguas</li>
+                <li>
+                    <img src="/images/ser-2.jpeg" style="width:360px; vertical-align:middle; margin-right:300px;" />
+                </li>
+            </ul>
+            <p>Ya sea página corporativa, tienda en línea o portafolio, te ayudamos a crearla.</p>
+        </section>
+
+        <section id="Registrate">
+            <form method="POST" action=""> 
+                <h2>Registrate con nostros:</h2>
+                <label>Nombres</label>
+                <input type="text" name="nombre" placeholder="Ingresa tu nombre" />
+                <br />
+                <br />
+                <label>Apellidos</label>
+                <input type="text" name="apellido" placeholder="Ingresa tus apellidos" />
+                <br />
+                <label>Telefono</label>
+                <input type="number" name="telefono" placeholder="Ingresa su telefono" />
+                <br />
+                <br />
+                <label>Correo</label>
+                <input type="email" name="correo" placeholder="Ingrese su email" />
+                <br />
+                <br />
+                <label>Direccion</label>
+                <input type="text" name="direccion" placeholder="Domicilio" />
+                <br />
+                <br />
+                <label>Fecha de registro</label>
+                <input type="date" name="fecha_registro" placeholder="Nacimiento" /> <br /> 
+                <br />
+                
+                @if (!string.IsNullOrEmpty(Model.Mensaje))
+                {
+                    <p style="color: @(Model.Mensaje.StartsWith("Registro") ? "green" : "red"); font-weight: bold;">
+                        @Model.Mensaje
+                    </p>
+                }
+                
+                <button type="submit">Registrate</button>
+            </form>
+        </section>
+    </main>
+ </body>
+</html> 
